@@ -4,12 +4,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Mini Library</title>
+    <title>Equipment Manager</title>
 </head>
 <body>
-    <h1>Mini Library App</h1>
+    <h1>IT Equipment Management App</h1>
     <ul>
-        <li><a href="/books.php">View Books</a></li>
+        <li><a href="/equipment_list.php">View Equipment Inventory</a></li>
     </ul>
 </body>
 </html>

@@ -1,29 +1,29 @@
 <?php
-function getStockStatus(int $quantity): string
+function getEquipmentStatus(int $stock): string
 {
-    if ($quantity <= 0) {
+    if ($stock <= 0) {
         return 'Out of stock';
-    } elseif ($quantity <= 2) {
+    } elseif ($stock <= 2) {
         return 'Low stock';
     }
     return 'Available';
 }
 
-function formatBookTitle(string $title): string
+function formatEquipmentName(string $name): string
 {
-    return strtoupper($title);
+    return strtoupper($name);
 }
 
-function getTotalQuantity(array $books): int
+function getTotalStock(array $equipments): int
 {
-    return array_reduce($books, function ($carry, $book) {
-        return $carry + $book['quantity'];
+    return array_reduce($equipments, function ($carry, $eq) {
+        return $carry + $eq['stock'];
     }, 0);
 }
 
-function getAvailableBooks(array $books): array
+function getAvailableEquipment(array $equipments): array
 {
-    return array_values(array_filter($books, function ($book) {
-        return $book['quantity'] > 0;
+    return array_values(array_filter($equipments, function ($eq) {
+        return $eq['stock'] > 0;
     }));
 }
